@@ -1,14 +1,9 @@
 name: Deploy browser container
 
 on:
-    workflow_dispatch:
     push:
-        branches:
-            - main
-        paths:
-            - 'browser'
-            - 'browser/**'
-            - '.github/workflows/browser-deploy-production.yml'
+        tags:
+            - 'browser-v*'
 
 permissions:
     contents: read
@@ -19,6 +14,7 @@ concurrency:
 
 jobs:
     deploy:
+        if: ${{ github.event.created }}
         runs-on: ubuntu-latest
         env:
             HOST: ${{ secrets.HOST }}
