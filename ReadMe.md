@@ -102,7 +102,7 @@ Automated pull request commits skip Git hooks; local Git hooks remain enabled.
 
 The test suite uses the [Node.js test runner][9], [Jest expect][10], [Jest mock][11], and [Playwright][12]. Chromium is installed by the test lifecycle. Browser tests expect the browser scaffold to be running at `http://localhost:3000`.
 
-Root-level deployment workflows watch the corresponding scaffold directories. The server and browser container deploys use Docker Buildx and SCP/SSH actions, browser previews use the Vercel action, and mobile builds can upload to WeChat.
+Creating a `server-v*` or `browser-v*` tag deploys the corresponding Docker container. Browser branch pushes trigger Vercel previews, with the main branch deploying to production. Mobile changes on the main branch build and upload a WeChat mini-program development version; the mini-program must still be reviewed and published on the WeChat platform. Vercel and mobile deployments can also be started manually.
 
 For container deployment, configure `HOST`, `USER`, and `SSH_KEY`. Set `SSH_HOST_FINGERPRINT` to verify the server's SSH host key; without it, the SSH actions do not verify the host key. Server runtime configuration uses `APP_SECRET`; browser runtime configuration uses `ENV_FILE`. Without `HOST`, the workflows build images but skip remote deployment.
 
